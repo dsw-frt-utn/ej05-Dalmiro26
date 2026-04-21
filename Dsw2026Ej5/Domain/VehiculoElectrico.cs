@@ -21,6 +21,11 @@ public class VehiculoElectrico : Vehiculo
 
     public override double CalcularConsumo(double kilometros)
     {
-        return kilometros * kwhBase;
+        double total = kilometros / 6.25; // Consumo base de 16 km por kWh
+
+        if (GetCapacidadCarga() > 1200) {
+            total = total + (total * 0.15); // Aumenta un 15% si la capacidad de carga es mayor a 1200 kg
+        }
+        return total;
     }
 }
